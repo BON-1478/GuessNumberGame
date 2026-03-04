@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess number</title>
+    <link rel="stylesheet" href="guessNumberGame.css">
+</head>
+
+<body>
+        <h1 id="text">Guess the number</h1>
+        <h2>Count: <span id="count">0</span></h2>
+        <p id="result">???</p>
+        <input typ="number" id="guess" placeholder="1-100">
+        <button id="start" onclick="check()"><span>GUESS❗️</span></button>
+
+
+    <script>
+        let number = Math.floor(Math.random() * 100) + 1;
+        let count = 0;
+
+        function check() {
+            let userGuess = document.getElementById("guess").value;
+            let result = document.getElementById("result");
+            let guess = document.getElementById("guess");
+            let round = document.getElementById("count");
+            count++;
+
+            if (userGuess == number) {
+                result.innerText = number + " is Correct!";
+                document.body.style.background = "green";
+                document.body.style.color = "white";
+                start.style.color = "white";
+                guess.style.color = "white";
+
+                function createCrown(){
+                    const crown = document.createElement('div');
+                    crown.classList.add("crown");
+                    crown.textContent = "👑";
+                    
+                    crown.style.left = Math.random() * 200 + "vh";
+                    crown.style.fontSize = (20 + Math.random() * 40) + "px";
+                    crown.style.animationDuration = (5 + Math.random() * 4) + "s";
+                    
+                    document.body.appendChild(crown);
+                    
+                    setTimeout(() => {
+                        crown.remove();
+                    }, 6000);
+                }
+                crownInterval = setInterval(createCrown, 200);
+            } else if (userGuess > number) {
+                result.innerText = "Lower!";
+            } else {
+                result.innerText = "Heighter!"
+            }
+            document.getElementById("count").innerText = count;
+        }
+    </script>
+</body>
+
+</html>

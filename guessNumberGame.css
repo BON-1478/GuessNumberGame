@@ -1,0 +1,84 @@
+body{
+    margin: 0;
+    display: grid;
+    place-items: center;
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+
+}
+button{
+    position: absolute;
+    border-radius: 50px;
+    border: 2px solid;
+    width: 100px;
+    height: 50px;
+    font-size: 10pt;
+    font-weight: bolder;
+    transform: translateY(200px);
+    text-align: center;
+    align-items: center;
+    background: none;
+}
+button:hover{
+    transform: scale(1.02) translateY(200px);
+    font-weight: bolder;
+    cursor: pointer;
+    background: none;
+}
+h1{
+    position: absolute;
+    top: 10%;
+    font-size: 5rem;
+}
+p{
+    position: absolute;
+    font-size: 30pt;
+    font-weight: bolder;
+}
+input{
+    position: absolute;
+    border: none;
+    border-bottom: 2px solid;
+    width: 80px;
+    height: 40px;
+    transform: translateY(130px);
+    text-align: center;
+    font-weight: bolder;
+    font-size: 15pt;
+    background: none;
+}
+input::placeholder{
+    text-align: center;
+    font-size: 10pt;
+    align-items: center;
+    color: rgb(119, 119, 119);
+}
+h2{
+    position: absolute;
+    transform: translateY(-100px);
+}
+.crown{
+    position: absolute;
+    bottom: -20px;
+    animation: floatUp linear forwards;
+    z-index: -1;
+}
+@keyframes floatUp{
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+@media(max-width: 700px){
+    h1{
+        font-size: 3rem;
+        top: 120px;
+    }
+}
+@media(max-width: 600px){
+    h1{
+        font-size: 2rem;
+        top: 150px;
+    }
+}
